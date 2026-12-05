@@ -1,0 +1,42 @@
+# ==============================================================================
+# NUTAN-HACKATHON Root .gitignore (Windows Preparation Toolkit)
+# ==============================================================================
+# Preserves toolkit directories and dependency manifests:
+#   .agents/, prompts/, skills/, templates/, documentation/,
+#   practice-projects/, resources/, requirements.txt, package-lock.json
+
+# 1. Python Virtual Environments
+.venv/
+venv/
+env/
+
+# 2. Python Cache & Generated Files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 3. Node.js Dependencies & Build Output
+node_modules/
+dist/
+build/
+
+# 4. Secrets & Environment Files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 5. Editor & Operating-System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 6. Logs & Temporary Files
+*.log
+*.tmp
+*.bak

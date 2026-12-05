@@ -1,0 +1,177 @@
+# ==============================================================================
+# REUSABLE HACKATHON .GITIGNORE TEMPLATE
+# ==============================================================================
+# Suitable for Python, Node.js, React, Vite, Next.js, and full-stack web apps.
+#
+# HOW TO USE THIS TEMPLATE:
+# 1. Copy the sections you need into your project's `.gitignore` file.
+# 2. IMPORTANT: `.gitignore` ONLY ignores untracked files. It does NOT remove
+#    files that are already tracked by Git! If `.env` or `node_modules` was
+#    already committed earlier, untrack it safely without deleting it locally:
+#       git rm --cached <file>
+#       git rm -r --cached <folder>
+# 3. This template intentionally avoids overly broad rules (like `*.json`,
+#    `public/`, or `assets/`) so source code, config templates, and required
+#    application assets are always preserved.
+# ==============================================================================
+
+
+# ------------------------------------------------------------------------------
+# 1. ENVIRONMENT & SECRET FILES (NEVER COMMIT REAL SECRETS)
+# ------------------------------------------------------------------------------
+# Ignores all local environment files while explicitly preserving `.env.example`
+# and template files needed by teammates and judges to configure the app.
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+*.pem
+*.key
+
+!.env.example
+!.env.template
+
+
+# ------------------------------------------------------------------------------
+# 2. PYTHON VIRTUAL ENVIRONMENTS
+# ------------------------------------------------------------------------------
+# Local virtual environments are machine-specific and should be recreated from
+# `requirements.txt` or `pyproject.toml`.
+.venv/
+venv/
+env/
+.conda/
+
+
+# ------------------------------------------------------------------------------
+# 3. PYTHON CACHE, BYTECODE & PACKAGING ARTIFACTS
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+
+
+# ------------------------------------------------------------------------------
+# 4. NODE.JS DEPENDENCIES
+# ------------------------------------------------------------------------------
+# Never commit `node_modules/`. Keep `package.json` and lockfiles
+# (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`) tracked instead.
+node_modules/
+.pnp
+.pnp.js
+
+
+# ------------------------------------------------------------------------------
+# 5. BUILD OUTPUTS & PRODUCTION BUNDLES
+# ------------------------------------------------------------------------------
+# Generated distribution bundles; recreated via `npm run build` / `vite build`.
+dist/
+build/
+out/
+
+
+# ------------------------------------------------------------------------------
+# 6. FRAMEWORK & TOOLING CACHES
+# ------------------------------------------------------------------------------
+.next/
+.vite/
+.nuxt/
+.svelte-kit/
+.turbo/
+.parcel-cache/
+.cache/
+*.tsbuildinfo
+
+
+# ------------------------------------------------------------------------------
+# 7. LOGS & TEMPORARY FILES
+# ------------------------------------------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+uvicorn.log
+tmp/
+temp/
+*.tmp
+*.temp
+
+
+# ------------------------------------------------------------------------------
+# 8. IDE & EDITOR FILES
+# ------------------------------------------------------------------------------
+# Keeps shared workspace recommendations if present, while ignoring personal
+# editor state, swap files, and local workspace caches.
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+
+# ------------------------------------------------------------------------------
+# 9. OPERATING SYSTEM FILES
+# ------------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+
+# ------------------------------------------------------------------------------
+# 10. TEST & COVERAGE ARTIFACTS
+# ------------------------------------------------------------------------------
+coverage/
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+
+
+# ------------------------------------------------------------------------------
+# 11. LOCAL DATABASES & SENSITIVE BACKUPS
+# ------------------------------------------------------------------------------
+# Protects local runtime databases and backup dumps from polluting Git or
+# leaking test/user data. Seed scripts (`seed.py`, `seed.sql`, `prisma/seed.ts`)
+# remain tracked.
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+*.dump
+*.sql.gz
+
+# Exception example: if your hackathon demo intentionally ships a tiny read-only
+# sample database (with zero sensitive data), unignore that specific file only:
+# !data/demo-sample.db
+
+
+# ------------------------------------------------------------------------------
+# 12. USER UPLOADS & LOCAL RUNTIME STORAGE
+# ------------------------------------------------------------------------------
+# Ignores user-uploaded files and generated runtime storage while preserving
+# placeholder `.gitkeep` files and static app assets in `public/` or `assets/`.
+uploads/*
+!uploads/.gitkeep
+local-storage/*
+!local-storage/.gitkeep
+tmp-uploads/*

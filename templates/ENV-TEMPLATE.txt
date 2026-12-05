@@ -1,0 +1,71 @@
+# ==============================================================================
+# REUSABLE HACKATHON ENVIRONMENT VARIABLE TEMPLATE
+# ==============================================================================
+# HOW TO USE THIS TEMPLATE:
+# 1. Not every project needs every variable listed below.
+# 2. Copy ONLY the variables your project actually uses into your project's
+#    `.env` (or `.env.local`) and `.env.example` files.
+# 3. Replace placeholder values locally in your `.env` file with real values.
+# 4. NEVER commit `.env` or `.env.local` to Git/GitHub, and NEVER put real
+#    passwords, tokens, or API keys in GitHub repositories or README files.
+# ==============================================================================
+
+
+# ------------------------------------------------------------------------------
+# SECTION 1: PUBLIC FRONTEND VARIABLES (SAFE FOR BROWSER EXPOSURE ONLY)
+# ------------------------------------------------------------------------------
+# IMPORTANT SECURITY RULE:
+# Any variable prefixed with `NEXT_PUBLIC_` (Next.js) or `VITE_` (Vite/React)
+# is compiled directly into client-side JavaScript sent to the user's browser.
+# Frontend-exposed variables MUST NEVER contain private API keys, database
+# passwords, service role keys, or authentication secrets.
+# ------------------------------------------------------------------------------
+
+# Frontend application URL (used for browser links, redirects, or metadata)
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+# Backend API base URL called by the frontend (point to Render/production URL in prod)
+# (If using Vite instead of Next.js, rename to VITE_API_URL)
+NEXT_PUBLIC_API_URL=http://localhost:8000
+
+# Supabase project URL (public identifier, safe for browser client setup)
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-id-placeholder.supabase.co
+
+# Supabase public anonymous key (safe for browser ONLY when Row Level Security is enabled)
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-public-supabase-anon-key-placeholder
+
+
+# ------------------------------------------------------------------------------
+# SECTION 2: PRIVATE BACKEND & SERVER-ONLY SECRETS (NEVER EXPOSE TO FRONTEND)
+# ------------------------------------------------------------------------------
+# IMPORTANT SECURITY RULE:
+# Keep ALL variables in this section strictly on the server (API routes, Express,
+# FastAPI, Flask, scripts). Never prefix them with `NEXT_PUBLIC_` or `VITE_`.
+# ------------------------------------------------------------------------------
+
+# 1. Application environment ("development", "test", or "production")
+APP_ENV=development
+NODE_ENV=development
+
+# 2. Frontend application URL on the server (used by backend CORS allowlist & redirects)
+FRONTEND_URL=http://localhost:3000
+
+# 3. Database connection URL (PostgreSQL / Supabase / local SQLite file path)
+# Example Postgres: postgresql://postgres:placeholder-password@localhost:5432/hackathon_db
+# Example SQLite:   file:./dev.db
+DATABASE_URL=postgresql://db_user:replace-with-local-db-password@localhost:5432/hackathon_mvp
+
+# 4. Authentication secret (used to sign session cookies or JWTs; keep long & random)
+AUTH_SECRET=replace-with-random-64-character-secret-string-for-local-dev
+
+# 5. Supabase service role key (bypasses Row Level Security — STRICTLY SERVER-ONLY)
+SUPABASE_SERVICE_ROLE_KEY=replace-with-supabase-service-role-secret-placeholder
+
+# 6. OpenAI API key (server-side AI calls only; omit if using another provider or Demo Mode)
+OPENAI_API_KEY=replace-with-your-openai-api-key
+
+# 7. Google Gemini API key (server-side AI calls only; omit if using Demo Mode)
+GEMINI_API_KEY=replace-with-your-gemini-api-key
+
+# 8. External third-party API base URL (used by backend adapters/integrations)
+EXTERNAL_API_BASE_URL=https://api.example-external-service.test/v1
